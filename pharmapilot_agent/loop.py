@@ -21,8 +21,6 @@ from contextlib import closing
 from pathlib import Path
 from typing import Any, Callable
 
-import anthropic
-
 from pharmapilot_agent import config, store
 from pharmapilot_agent.prompts import SYSTEM_PROMPT
 from pharmapilot_agent.tools import TOOLS, ToolContext, open_factory_readonly, run_tool, to_json
@@ -103,6 +101,8 @@ def run_goal(
         from pharmapilot_agent.offline import run_goal_offline
 
         return run_goal_offline(goal, source, file_id, app_db=app_db, factory_db=factory_db, on_event=on_event)
+
+    import anthropic  # only the API brain needs it; importing it is slow on Windows
 
     emit = _safe_emit(on_event)
     started = time.monotonic()
