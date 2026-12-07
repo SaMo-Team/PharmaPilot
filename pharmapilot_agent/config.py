@@ -4,10 +4,15 @@ from __future__ import annotations
 
 import os
 from pathlib import Path
-from dotenv import load_dotenv
 
 ROOT = Path(__file__).resolve().parent.parent
-load_dotenv(ROOT / ".env")
+
+try:  # read .env BEFORE the settings below (real environment variables still win)
+    from dotenv import load_dotenv
+
+    load_dotenv(ROOT / ".env")
+except ImportError:  # python-dotenv is in requirements.txt; settings then come from the environment only
+    pass
 
 FACTORY_DB = Path(os.environ.get("PHARMAPILOT_FACTORY_DB", ROOT / "data" / "pharmapilot.db"))
 APP_DB = Path(os.environ.get("PHARMAPILOT_APP_DB", ROOT / "data" / "app.db"))
@@ -16,10 +21,10 @@ SNAPSHOT_DIR = ROOT / "data" / "snapshots"
 REPLAY_DIR = ROOT / "data" / "replays"
 
 # Which brain runs a goal:
-#   "claude_code" - optional Claude Code CLI with our MCP server
+#   "claude_code" - Claude Code CLI with our MCP server (uses the signed-in Claude plan, no API key)
 #   "api"         - Anthropic API directly (needs ANTHROPIC_API_KEY, billed per token)
 #   "offline"     - no LLM, fixed rules (lab files only)
-BRAIN = os.environ.get("PHARMAPILOT_BRAIN", "api")
+BRAIN = os.environ.get("PHARMAPILOT_BRAIN", "claude_code")
 
 MODEL = os.environ.get("PHARMAPILOT_MODEL", "claude-opus-5-5")
 EFFORT = os.environ.get("PHARMAPILOT_EFFORT", "medium")  # low | medium | high

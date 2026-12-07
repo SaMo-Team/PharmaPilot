@@ -223,6 +223,8 @@ def run_goal_claude_code(
             _kill_tree(proc)  # never leave claude or the MCP server running
         try:
             if run_id is not None:
+                if not final_text:
+                    final_text = "Run interrupted before it finished (for example, the screen was reloaded)."
                 action_ids = _action_ids(app, run_id)
                 if action_ids and status != "done":
                     final_text += ("\n\nProposals already saved and waiting for approval: "

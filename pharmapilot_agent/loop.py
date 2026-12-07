@@ -21,8 +21,6 @@ from contextlib import closing
 from pathlib import Path
 from typing import Any, Callable
 
-import anthropic
-
 from pharmapilot_agent import config, store
 from pharmapilot_agent.prompts import SYSTEM_PROMPT
 from pharmapilot_agent.tools import TOOLS, ToolContext, open_factory_readonly, run_tool, to_json
@@ -84,7 +82,7 @@ def run_goal(
     tool_calls, usage, cost_usd, seconds. Model/tool/API problems never raise: the
     run is closed as failed or stopped and the reason is in final_text.
 
-    brain: "api" (default via config.BRAIN), "claude_code" or "offline". Passing a
+    brain: "claude_code" (default, config.BRAIN), "api" or "offline". Passing a
     `client` (tests, replays) always uses the API loop below."""
     if offline:
         brain = "offline"
@@ -103,6 +101,8 @@ def run_goal(
         from pharmapilot_agent.offline import run_goal_offline
 
         return run_goal_offline(goal, source, file_id, app_db=app_db, factory_db=factory_db, on_event=on_event)
+
+    import anthropic  # only the API brain needs it; importing it is slow on Windows
 
     emit = _safe_emit(on_event)
     started = time.monotonic()

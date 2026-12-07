@@ -18,7 +18,13 @@ Thumbs.db
 .vscode/
 .idea/
 
+# Agent runtime data (local only)
 data/app.db
+data/replays/
 
-# Test cache
-.pytest_cache/
+# Mohammad's local test screen (stays on his laptop, not for the team)
+local_screen/
+run_screen.bat
+docs/LOCAL_SCREEN.md
+tests/test_local_screen.py
+.streamlit/

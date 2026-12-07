@@ -32,8 +32,8 @@ def run_daily(inbox: Path, app_db: Path, factory_db: Path,
                 run_id = result.get("run_id")
                 if type(run_id) is not int or run_id <= 0:
                     raise ValueError("run_goal must return a positive run_id")
-                if result.get("status") != "done":
-                    raise ValueError(f'agent run {run_id} ended with status {result.get("status")!r}')
+                if result.get("status") in ("failed", "stopped"):
+                    raise ValueError(f'agent run {run_id} ended with status {result["status"]}')
                 store.mark_file_processed(conn, file_id, run_id)
                 reports.append({**result, "file": path.name})
             except Exception as error:
@@ -49,7 +49,7 @@ def main() -> int:
     parser.add_argument("--factory-db", type=Path, default=config.FACTORY_DB)
     parser.add_argument("--offline", action="store_true", help="no LLM: fixed rules")
     parser.add_argument("--brain", choices=["claude_code", "api", "offline"], default=None,
-                        help="default from PHARMAPILOT_BRAIN (api)")
+                        help="default from PHARMAPILOT_BRAIN (claude_code)")
     args = parser.parse_args()
     try:
         from dotenv import load_dotenv
