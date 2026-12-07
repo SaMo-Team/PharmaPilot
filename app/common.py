@@ -47,11 +47,98 @@ ROLE_LABELS = {
 }
 
 
-def setup_page(title: str, icon: str = "💊"):
+def setup_page(title: str, icon: str = "??"):
     st.set_page_config(
         page_title=f"{title} | PharmaPilot",
         page_icon=icon,
         layout="wide",
+        initial_sidebar_state="expanded",
+    )
+
+    st.markdown(
+        """
+        <style>
+        :root {
+            --pp-navy: #10243A;
+            --pp-teal: #13B8A6;
+            --pp-bg: #F3F7FA;
+        }
+
+        .stApp {
+            background: var(--pp-bg);
+        }
+
+        [data-testid="stSidebar"] {
+            background: var(--pp-navy);
+        }
+
+        [data-testid="stSidebar"] * {
+            color: #EAF2F8;
+        }
+
+        [data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p {
+            color: #C3D2DF;
+        }
+
+        h1, h2, h3 {
+            color: var(--pp-navy);
+            font-weight: 750;
+        }
+
+        [data-testid="stMetric"] {
+            background: #FFFFFF;
+            border: 1px solid #E1EAF0;
+            border-radius: 14px;
+            padding: 18px 20px;
+            box-shadow: 0 3px 12px rgba(16, 36, 58, 0.05);
+        }
+
+        [data-testid="stMetricLabel"] {
+            color: #63778A;
+        }
+
+        [data-testid="stMetricValue"] {
+            color: var(--pp-navy);
+            font-weight: 800;
+        }
+
+        .stButton > button[kind="primary"] {
+            background: var(--pp-teal);
+            color: white;
+            border: 0;
+            border-radius: 10px;
+            font-weight: 700;
+        }
+
+        .stButton > button[kind="primary"]:hover {
+            background: #0E9F91;
+            color: white;
+        }
+
+        .stButton > button {
+            border-radius: 10px;
+        }
+
+        [data-testid="stExpander"] {
+            background: white;
+            border: 1px solid #E1EAF0;
+            border-radius: 12px;
+        }
+
+        hr {
+            border-color: #DFE8EE;
+        }
+
+        [data-testid="stAlert"] {
+            border-radius: 12px;
+        }
+
+        #MainMenu, footer {
+            visibility: hidden;
+        }
+        </style>
+        """,
+        unsafe_allow_html=True,
     )
 
 

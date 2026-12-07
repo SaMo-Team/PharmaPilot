@@ -17,3 +17,8 @@ data_test/
 Thumbs.db
 .vscode/
 .idea/
+
+data/app.db
+
+# Test cache
+.pytest_cache/
