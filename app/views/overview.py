@@ -2,7 +2,7 @@
 
 import streamlit as st
 
-from common import BUSY_TEXT, agent_busy, brain, claude_available, config, db, flash, link, show_flash, store, try_lock, unlock
+from common import BUSY_TEXT, agent_busy, api_spend_usd, brain, claude_available, config, db, flash, link, show_flash, store, try_lock, unlock
 
 st.title("💊 PharmaPilot")
 show_flash()
@@ -34,11 +34,13 @@ with db() as c:
     files = store.list_files(c)
     queued = c.execute("SELECT count(*) FROM outbox WHERE status='queued'").fetchone()[0]
 
-cols = st.columns(4)
+cols = st.columns(5)
 cols[0].metric("Waiting for approval", pending)
 cols[1].metric("Agent runs", len(runs))
 cols[2].metric("Lab files checked", sum(1 for f in files if f["processed_at"]))
 cols[3].metric("Emails in outbox", queued)
+cols[4].metric("API spent", f"${api_spend_usd():.2f}",
+               help="Real money spent through the Claude API brain since the last reset (Claude Code runs cost nothing extra).")
 
 st.subheader("Try it")
 a, b, d = st.columns(3)

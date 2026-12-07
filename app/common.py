@@ -30,6 +30,7 @@ USERS: dict[str, tuple[str, str]] = {
 }
 
 BRAINS = {
+    "api": "Claude API (your key, paid per use)",
     "claude_code": "Claude Code (your Claude plan)",
     "offline": "Offline rules (lab files only, no internet)",
 }
@@ -75,9 +76,13 @@ def setup_page() -> None:
     with st.sidebar:
         st.markdown("### 💊 PharmaPilot")
         st.caption("AI operations agent · local demo")
+        if "brain" not in st.session_state:  # first visit: the brain chosen in .env
+            st.session_state["brain"] = config.BRAIN if config.BRAIN in BRAINS else "offline"
         st.selectbox("Agent brain", list(BRAINS), format_func=BRAINS.get, key="brain")
         if st.session_state.get("brain") == "claude_code" and not claude_available():
             st.warning("Claude Code was not found. Install it and sign in, or use offline rules.")
+        if st.session_state.get("brain") == "api" and not api_key_set():
+            st.warning("No ANTHROPIC_API_KEY in .env. Add your key, then restart the screen.")
         st.selectbox("Signed in as", list(USERS), key="user_label")
         st.caption(f"Data as of {config.TODAY}")
 
@@ -88,7 +93,21 @@ def current_user() -> tuple[str, str]:
 
 
 def brain() -> str:
-    return st.session_state.get("brain", "claude_code")
+    return st.session_state.get("brain", config.BRAIN)
+
+
+def api_key_set() -> bool:
+    return bool(os.environ.get("ANTHROPIC_API_KEY", "").strip())
+
+
+def api_spend_usd() -> float:
+    """Real money spent through the API brain, from the run records (Claude Code and offline runs excluded)."""
+    with db() as c:
+        rows = c.execute("SELECT usage, cost_usd FROM runs WHERE cost_usd > 0").fetchall()
+    import json
+
+    return round(sum(r["cost_usd"] for r in rows
+                     if (json.loads(r["usage"] or "{}") or {}).get("brain") != "claude_code"), 4)
 
 
 def claude_available() -> bool:

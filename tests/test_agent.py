@@ -59,10 +59,10 @@ def app_db(tmp_path, monkeypatch):
     return tmp_path / "app.db"
 
 
-def test_every_tool_schema_is_strict():
+def test_proposal_tools_are_strict_and_every_schema_is_closed():
     for tool in TOOLS:
         schema = tool["input_schema"]
-        assert tool["strict"] is True
+        assert tool["strict"] is tool["name"].startswith("propose_")
         assert schema["additionalProperties"] is False
         assert set(schema["required"]) == set(schema["properties"]), tool["name"]
 

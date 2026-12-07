@@ -54,8 +54,11 @@ def show_result(result: dict) -> None:
     cols[0].metric("Tool calls", result["tool_calls"])
     cols[1].metric("Seconds", result["seconds"])
     cols[2].metric("Proposals", len(result["action_ids"]))
-    cols[3].metric("API-equivalent cost", f"${result['cost_usd']:.3f}",
-                   help="What the same tokens would cost on the API. On your Claude plan nothing is billed per run.")
+    if result.get("brain") == "claude_code":
+        cols[3].metric("API-equivalent cost", f"${result['cost_usd']:.3f}",
+                       help="What the same tokens would cost on the API. On your Claude plan nothing is billed per run.")
+    else:
+        cols[3].metric("Cost", f"${result['cost_usd']:.3f}", help="Real cost of this run on your Claude API key.")
     if result["action_ids"]:
         st.info("Proposals waiting for a human: " + ", ".join(f"#{i}" for i in result["action_ids"])
                 + ". Nothing has been done yet.")

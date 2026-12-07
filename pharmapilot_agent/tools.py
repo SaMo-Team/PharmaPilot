@@ -208,8 +208,12 @@ TOOLS: list[dict] = [
     },
 ]
 
+# Strict mode (the API guarantees the input matches the schema) only for the propose_* tools:
+# their input is saved and shown to approvers. The API refuses to compile strict grammars for
+# all 15 tools at once ("compiled grammar is too large"). Read tools are still checked by
+# _validate() and by each calculation function, and errors go back to the model.
 for _tool in TOOLS:
-    _tool["strict"] = True
+    _tool["strict"] = _tool["name"].startswith("propose_")
 
 TOOL_NAMES = {t["name"] for t in TOOLS}
 
