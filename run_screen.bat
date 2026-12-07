@@ -6,4 +6,4 @@ if not exist .venv\Scripts\python.exe (
   pause
   exit /b 1
 )
-.venv\Scripts\python.exe -m streamlit run app\main.py
+.venv\Scripts\python.exe -m streamlit run local_screen\main.py

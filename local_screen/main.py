@@ -1,6 +1,6 @@
 """PharmaPilot local screen. Run from the project folder:
 
-    streamlit run app/main.py
+    streamlit run local_screen/main.py
 """
 
 import sys

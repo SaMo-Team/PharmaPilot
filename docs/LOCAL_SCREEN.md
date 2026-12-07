@@ -7,7 +7,7 @@
 
 أو من PowerShell داخل مجلد المشروع:
 ```powershell
-.venv\Scripts\python.exe -m streamlit run app\main.py
+.venv\Scripts\python.exe -m streamlit run local_screen\main.py
 ```
 للإيقاف: سكّر نافذة الأوامر، أو `Ctrl+C`.
 

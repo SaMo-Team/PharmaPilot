@@ -12,7 +12,7 @@ from streamlit.testing.v1 import AppTest
 from pharmapilot_agent import config, store
 
 ROOT = Path(__file__).resolve().parent.parent
-APP = ROOT / "app"
+APP = ROOT / "local_screen"
 sys.path.insert(0, str(APP))
 VIEWS = sorted((APP / "views").glob("*.py"))
 
