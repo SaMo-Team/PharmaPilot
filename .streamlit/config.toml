@@ -1,0 +1,9 @@
+[theme]
+primaryColor = "#0f766e"
+
+[server]
+address = "localhost"      # only this laptop can open the screen
+headless = false     # open the browser automatically
+
+[browser]
+gatherUsageStats = false

@@ -15,7 +15,7 @@
 | `brain` | كيف | يحتاج | متى |
 |---|---|---|---|
 | `claude_code` (الافتراضي) | `claude -p` + خادم MCP فيه أدواتنا الـ15 | Claude Code مثبّت ومسجّل دخول (اشتراك، بدون مفتاح API) | العرض والتشغيل العادي |
-| `api` | حلقة Anthropic SDK (`loop.py`) | `ANTHROPIC_API_KEY` بملف `.env` (مدفوع) | إذا صار عندنا مفتاح |
+| `api` | حلقة Anthropic SDK (`loop.py`) | `ANTHROPIC_API_KEY` بملف `.env` (مدفوع) | جهاز محمد (`PHARMAPILOT_BRAIN=api`) |
 | `offline` | قواعد ثابتة بدون LLM | ولا إشي | بدون إنترنت / خطة احتياط |
 
 الاختيار: `run_goal(..., brain="...")` أو `--brain` بالأوامر أو `PHARMAPILOT_BRAIN` بالـ`.env`.
@@ -70,7 +70,7 @@
 
 ## الحدود
 أقصى 15 استدعاء أداة و240 ثانية لكل هدف؛ بعدها الوكيل يكتب تقريره بدون أدوات (`tool_choice: none`).
-`thinking: adaptive`، `effort: medium`، تخزين مؤقت للتعليمات والأدوات (`cache_control`)، و`fallbacks: "default"` إذا رُفض الطلب.
+`strict` بس لأدوات `propose_*` (الـ API بيرفض strict لـ15 أداة مع بعض)؛ `thinking: adaptive`، `effort: medium`، تخزين مؤقت للتعليمات والأدوات (`cache_control`)، و`fallbacks: "default"` إذا رُفض الطلب.
 
 ## التكلفة
 - `claude_code`: ما في فاتورة لكل تشغيل (من الاشتراك). بنحفظ مع التشغيل **التكلفة المكافئة** لو كان API: هدف الإنتاج ≈ $0.24، فحص ملف مختبر ≈ $0.02 إلى $0.18.

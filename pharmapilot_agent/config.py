@@ -6,6 +6,14 @@ import os
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+
+try:  # read .env BEFORE the settings below (real environment variables still win)
+    from dotenv import load_dotenv
+
+    load_dotenv(ROOT / ".env")
+except ImportError:  # python-dotenv is in requirements.txt; settings then come from the environment only
+    pass
+
 FACTORY_DB = Path(os.environ.get("PHARMAPILOT_FACTORY_DB", ROOT / "data" / "pharmapilot.db"))
 APP_DB = Path(os.environ.get("PHARMAPILOT_APP_DB", ROOT / "data" / "app.db"))
 INBOX = Path(os.environ.get("PHARMAPILOT_INBOX", ROOT / "data" / "inbox"))
