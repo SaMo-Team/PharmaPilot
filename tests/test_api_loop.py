@@ -1,3 +1,4 @@
+import anthropic
 import tempfile
 import unittest
 from contextlib import closing
@@ -86,7 +87,7 @@ class ApiLoopTests(unittest.TestCase):
         client, _ = make_client(make_response())
 
         with patch.object(
-            loop.anthropic, "APIConnectionError", FakeConnectionError
+            anthropic, "APIConnectionError", FakeConnectionError
         ):
             client.beta.messages.create.side_effect = FakeConnectionError(
                 "Simulated connection failure"
@@ -108,7 +109,7 @@ class ApiLoopTests(unittest.TestCase):
         client, _ = make_client(make_response())
 
         with patch.object(
-            loop.anthropic, "APIStatusError", FakeStatusError
+            anthropic, "APIStatusError", FakeStatusError
         ):
             client.beta.messages.create.side_effect = FakeStatusError()
             result = self.run_with_client(client)
