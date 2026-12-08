@@ -1,4 +1,4 @@
-﻿# PharmaPilot
+# PharmaPilot
 
 **فريق SaMo · مسابقة RoboCraft 2.0.0 · المسار الأول: الصيدلة والدواء**
 
