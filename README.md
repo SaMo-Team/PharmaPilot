@@ -546,14 +546,27 @@ WHERE status = 'released' AND expiry_date < '2026-11-25';
 - Python 3.13 أو أحدث.
 - تثبيت المكتبات الموجودة في `requirements.txt`.
 
-### تثبيت المشروع
+### تثبيت المشروع (مرة وحدة)
 
 ```powershell
-python -m pip install -r requirements.txt
+git clone https://github.com/Mohdsuhail06/PharmaPilot.git
+cd PharmaPilot
+python -m venv .venv
+.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
+
+### تحديث المشروع (كل مرة قبل ما تشتغل)
+
+```powershell
+git checkout -- .env
+git pull
+.venv\Scripts\python.exe -m pip install -r requirements.txt
+```
+السطر الأول بيرجّع ملف `.env` لنسخة الفريق (فيه مفتاح الـ API المشترك)، عشان `git pull` ما يوقف بسبب تعديل محلي عليه.
 
 ### تشغيل الواجهة
 
 ```powershell
-python -m streamlit run app\Home.py
+.venv\Scripts\python.exe -m streamlit run sadeenWorkk\Home.py
 ```
+الواجهة بمجلد `sadeenWorkk/` (مجلد `app/` القديم انمسح).
