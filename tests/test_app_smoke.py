@@ -8,11 +8,17 @@ from streamlit.testing.v1 import AppTest
 
 
 ROOT = Path(__file__).resolve().parent.parent
-APP_DIR = ROOT / "app"
+APP_DIR = ROOT / "sadeenWorkk"  # the team's Streamlit screen (Home.py + pages/)
 
 PAGES = sorted((APP_DIR / "pages").glob("*.py")) + [
     APP_DIR / "Home.py"
 ]
+
+
+def test_screen_folder_has_home_and_five_pages():
+    """Fails loudly if the screen folder is moved or renamed (instead of silently testing nothing)."""
+    assert (APP_DIR / "Home.py").exists(), f"Home.py not found in {APP_DIR}"
+    assert len(PAGES) == 6, f"expected Home.py + 5 pages, found {[p.name for p in PAGES]}"
 
 
 @pytest.mark.parametrize("page", PAGES, ids=lambda page: page.name)
