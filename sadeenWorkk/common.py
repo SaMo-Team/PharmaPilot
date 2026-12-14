@@ -398,7 +398,8 @@ def tool_timeline(items) -> str:
     """items: list of dicts {name, state: running|done|error, ms}. Each tool is a dot on one connected line;
     the dot lights up green when the tool finishes. Only the newest item animates in (no flicker on refresh)."""
     if not items:
-        return ""
+        # st.html("") raises "The body parameter is required" and hides the real agent error
+        return '<div class="pp-step"><span>No tool calls yet.</span></div>'
     rows = []
     last = len(items) - 1
     for i, it in enumerate(items):
