@@ -41,9 +41,19 @@ page_header(
     "Smarter Science. Safer Manufacturing. Live view of your files, approvals and agent runs.",
 )
 
-_busy = any(r.get("status") == "running" for r in data["runs"])
-_state = "error" if failed_runs else ("tool" if _busy else "done")
-st.html(agent_orb(_state, "Run in progress" if _busy else (f"{len(failed_runs)} failed run(s) need attention" if failed_runs else "Ready · waiting for your next request")))
+# The agent status follows the LATEST run only: old failures stay listed in Agent Trace,
+# but they must not keep the status red once the agent is working again.
+_latest = data["runs"][0] if data["runs"] else None  # list_runs returns newest first
+_latest_status = (_latest or {}).get("status")
+if _latest_status == "running":
+    _state, _sub = "tool", f"Run #{_latest['id']} in progress"
+elif _latest_status in ("failed", "stopped"):
+    _state, _sub = "error", f"Last run #{_latest['id']} failed · see Agent Trace"
+elif _latest:
+    _state, _sub = "done", f"Last run #{_latest['id']} finished · ready for your next request"
+else:
+    _state, _sub = "done", "Ready · waiting for your first request"
+st.html(agent_orb(_state, _sub))
 
 stat_grid([
     ("Lab files", len(data["files"]), f"{len(unprocessed)} waiting for analysis · {len(inbox_files)} in inbox"),

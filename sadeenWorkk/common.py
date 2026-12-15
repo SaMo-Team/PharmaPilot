@@ -146,6 +146,9 @@ a{color:#79DFFF;}
 [data-testid="stPageLink"] a{display:flex;justify-content:center;padding:.55rem 1rem;}
 [data-baseweb="textarea"],[data-baseweb="input"],[data-baseweb="select"]>div{background:rgba(7,32,64,.6)!important;border:1px solid var(--pp-line)!important;border-radius:14px!important;}
 textarea,input{color:#F4FBFF!important;}
+/* dropdown list (select options): dark background so the light text stays readable */
+[data-baseweb="popover"] ul,[data-baseweb="popover"] li,[data-baseweb="menu"]{background:#0B2347!important;color:#F4FBFF!important;}
+[data-baseweb="popover"] li:hover,[data-baseweb="popover"] li[aria-selected="true"]{background:#16497A!important;}
 textarea{unicode-bidi:plaintext;text-align:start;}
 [data-testid="stAlert"]{border-radius:16px;border:1px solid var(--pp-line);backdrop-filter:blur(10px);}
 [data-testid="stStatus"],[data-testid="stDataFrame"]{border-radius:18px;}
