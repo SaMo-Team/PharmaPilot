@@ -566,7 +566,11 @@ git pull
 
 ### تشغيل الواجهة
 
-```powershell
-.venv\Scripts\python.exe -m streamlit run sadeenWorkk\Home.py
+
+```bash
+# Activate the virtual environment
+source .venv/bin/activate
+
+# Run PharmaPilot
+python -m streamlit run sadeenWorkk/Home.py
 ```
-الواجهة بمجلد `sadeenWorkk/` (مجلد `app/` القديم انمسح).
