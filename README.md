@@ -44,7 +44,7 @@ PharmaPilot هو **وكيل ذكاء اصطناعي (AI Agent)** لمصانع ا
 | تاريخ "اليوم" بالبيانات | **2026-11-25** (كل "منتهي" أو "قريب ينتهي" محسوب على هالتاريخ) |
 | المنتج الأساسي بالعرض | **Montelukast 10mg** (`product_id = 1`)، ومادته الفعالة `material_id = 1` |
 | مكتبات Python المطلوبة | `openpyxl` و`pytest` بس (بـ`requirements.txt`). توليد الداتابيس نفسه بدون أي مكتبة |
-| نسخة Python | 3.13 أو أحدث |
+| نسخة Python | 3.11.9 (تم اختباره محليًا) |
 | الاختبارات | 17 اختبار (`pytest`)، وكلها ناجحة |
 | ملفات مختبر للتجربة | 3 ملفات بـ`data/inbox/` (Excel وCSV، فيها أخطاء عن قصد) |
 | ملف M3 جاهز | `data/snapshots/montelukast_sodium.json` (من مصادر رسمية بروابطها) |
@@ -543,7 +543,7 @@ WHERE status = 'released' AND expiry_date < '2026-11-25';
 
 ### متطلبات التشغيل
 
-- Python 3.13 أو أحدث.
+- Python 3.11.9 (the version used for local testing). أو أحدث.
 - تثبيت المكتبات الموجودة في `requirements.txt`.
 
 ### تثبيت المشروع (مرة وحدة)
