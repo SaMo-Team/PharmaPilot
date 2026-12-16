@@ -108,7 +108,7 @@ PharmaPilot/
 
 ### أ) نزّل الريبو
 ```bash
-git clone https://github.com/Mohdsuhail06/PharmaPilot.git
+git clone https://github.com/SaMo-Team/PharmaPilot.git
 cd PharmaPilot
 ```
 
@@ -549,20 +549,22 @@ WHERE status = 'released' AND expiry_date < '2026-11-25';
 ### تثبيت المشروع (مرة وحدة)
 
 ```powershell
-git clone https://github.com/Mohdsuhail06/PharmaPilot.git
+git clone https://github.com/SaMo-Team/PharmaPilot.git
 cd PharmaPilot
 python -m venv .venv
 .venv\Scripts\python.exe -m pip install -r requirements.txt
+copy .env.example .env
+notepad .env
 ```
+آخر سطرين بيعملوا ملف `.env` على جهازك وبيفتحوه. حط مفتاح الـ API بعد `ANTHROPIC_API_KEY=` واحفظ.
+ملف `.env` **ما بينرفع على GitHub أبداً** (موجود بـ `.gitignore`)، فالمفتاح بيوصلك من الفريق مباشرة، مش من المشروع.
 
 ### تحديث المشروع (كل مرة قبل ما تشتغل)
 
 ```powershell
-git checkout -- .env
 git pull
 .venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
-السطر الأول بيرجّع ملف `.env` لنسخة الفريق (فيه مفتاح الـ API المشترك)، عشان `git pull` ما يوقف بسبب تعديل محلي عليه.
 
 ### تشغيل الواجهة
 
