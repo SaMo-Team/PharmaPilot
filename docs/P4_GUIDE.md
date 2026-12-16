@@ -65,7 +65,7 @@
 
 ## ابدأ من هون
 ```powershell
-git clone https://github.com/Mohdsuhail06/PharmaPilot.git
+git clone https://github.com/SaMo-Team/PharmaPilot.git
 cd PharmaPilot
 git checkout -b ui-screens
 python -m venv .venv
