@@ -71,6 +71,8 @@ html,body,[data-testid="stAppViewContainer"],.stApp{color:var(--pp-text);}
  background-size:cover;background-position:center;background-attachment:fixed;}
 [data-testid="stMain"],[data-testid="stHeader"]{background:transparent!important;}
 [data-testid="stToolbar"],[data-testid="stDecoration"],#MainMenu,footer{visibility:hidden;height:0;}
+/* keep the "open sidebar" arrow visible: it sits inside the hidden toolbar */
+[data-testid="stExpandSidebarButton"]{visibility:visible!important;}
 .block-container{padding-top:1.6rem!important;padding-bottom:3rem!important;max-width:1400px;}
 
 /* Sidebar */
